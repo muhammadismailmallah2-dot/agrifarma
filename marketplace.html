@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between">
+  <h3>Marketplace</h3>
+  <a href="{{ url_for('shop.create_product') }}" class="btn btn-success">Add Product</a>
+</div>
+<hr>
+<div class="row">
+  {% for p in products %}
+    <div class="col-md-4 mb-3">
+      <div class="card">
+        {% if p.image %}
+          <img src="{{ url_for('static', filename='uploads/' + p.image) }}" class="card-img-top">
+        {% endif %}
+        <div class="card-body">
+          <h5 class="card-title">{{ p.name }}</h5>
+          <p class="card-text">Price: {{ p.price }}</p>
+          <a href="{{ url_for('shop.product_detail', product_id=p.id) }}" class="btn btn-sm btn-outline-success">View</a>
+        </div>
+      </div>
+    </div>
+  {% else %}
+    <div class="alert alert-secondary">No products listed.</div>
+  {% endfor %}
+</div>
+{% endblock %}

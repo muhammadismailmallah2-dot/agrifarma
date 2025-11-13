@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>{{ product.name }}</h3>
+{% if product.image %}
+  <img src="{{ url_for('static', filename='uploads/' + product.image) }}" class="img-fluid mb-3">
+{% endif %}
+<p>{{ product.description }}</p>
+<p>Price: {{ product.price }}</p>
+{% endblock %}
